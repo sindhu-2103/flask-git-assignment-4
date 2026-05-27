@@ -1,0 +1,66 @@
+﻿# Assignment 4 Git and Flask Commands
+
+# 1. Create repo on GitHub, then clone using SSH
+ssh-keygen -t ed25519 -C "your_email@example.com"
+cat ~/.ssh/id_ed25519.pub
+git clone git@github.com:YOUR_USERNAME/flask-git-assignment-4.git
+cd flask-git-assignment-4
+
+# Create username branch and add Flask files
+git checkout -b JyothiSindhuSSK
+git add .
+git commit -m "Add Flask project files"
+git checkout main
+git merge JyothiSindhuSSK
+
+# 2. Update JSON file in new branch
+git checkout -b JyothiSindhuSSK_new
+git add data/items.json
+git commit -m "Update API JSON data"
+git checkout main
+git merge JyothiSindhuSSK_new
+git push origin main
+
+# If conflict happens, accept changes from the new branch
+git checkout --theirs data/items.json
+git add data/items.json
+git commit -m "Resolve JSON merge conflict"
+git push origin main
+
+# 3. Create master_1 and master_2 from main
+git checkout main
+git checkout -b master_1
+git add templates/todo.html
+git commit -m "Add to-do frontend page"
+
+git checkout main
+git checkout -b master_2
+git add app.py
+git commit -m "Add backend route for to-do item submission"
+
+git checkout main
+git merge master_1
+git merge master_2
+git push origin main
+
+# 4. Add fields in separate commits on master_1
+git checkout master_1
+git add templates/todo.html
+git commit -m "Add Item ID field"
+git add templates/todo.html
+git commit -m "Add Item UUID field"
+git add templates/todo.html
+git commit -m "Add Item Hash field"
+
+git checkout main
+git merge master_1
+
+# Soft reset main to the commit where only Item ID was added
+git log --oneline
+git reset --soft <ITEM_ID_COMMIT_HASH>
+git commit -m "Keep to-do form with Item ID field"
+
+# Rebase master_1 with updated main without squashing commits
+git rebase main master_1
+git push origin main
+git push origin master_1
